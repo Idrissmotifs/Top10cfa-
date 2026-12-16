@@ -81,10 +81,10 @@ $("bfr").onclick=()=>setLang("fr");$("ben").onclick=()=>setLang("en");
 function card(it){
   const t=esc(it.t[lang]);
   if(it.pr){
-    return `<a class="card ready" href="#/prompts/${it.id}"><div class="ph pp">${it.pr.length} ${esc(T("count"))}</div><div class="b"><span class="tagx ok">Prompts</span><h3>${t}</h3><p>${esc(it.sub[lang])}</p></div></a>`;
+    return `<a class="card ready" href="#/prompts/${it.id}"><img loading="lazy" src="cover_${it.id}_${lang}.jpg" alt=""><div class="b"><span class="tagx ok">Prompts</span><h3>${t}</h3><p>${esc(it.sub[lang])}</p></div></a>`;
   }
   if(it.ready){
-    return `<a class="card ready" href="#/lesson/${it.id}"><img loading="lazy" src="${it.id}_${lang}.jpg" alt=""><div class="b"><span class="tagx ok">${esc(T("dur"))}</span><h3>${t}</h3><p>${esc(it.sub[lang])}</p></div></a>`;
+    return `<a class="card ready" href="#/lesson/${it.id}"><img loading="lazy" src="cover_${it.id}_${lang}.jpg" alt=""><div class="b"><span class="tagx ok">${esc(T("dur"))}</span><h3>${t}</h3><p>${esc(it.sub[lang])}</p></div></a>`;
   }
   return `<div class="card"><div class="ph">${esc(T("soon"))}</div><div class="b"><span class="tagx no">${esc(T("soon"))}</span><h3>${t}</h3></div></div>`;
 }
